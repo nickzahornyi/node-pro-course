@@ -1998,8 +1998,8 @@ explicit Deny не зупиняє запис у S3, фіктивний ключ 
 користувач і ключ видаляються після експерименту. `iam.txt` не містить вигаданих
 `sim-allowed`/`sim-denied`.
 
-OIDC trust обмежений `aud=sts.amazonaws.com` та
-`sub=repo:nickzahornyi/node-pro-course:ref:refs/heads/hw-31`.
+OIDC trust обмежений `aud=sts.amazonaws.com` та двома шаблонами
+`repo:nickzahornyi/node-pro-course:*` і `repo:nickzahornyi@*/node-pro-course@*:*`.
 Policy містить тільки названі actions, без wildcard в Action. ARN з account
 `000000000000` належать емулятору; це не готова роль для AWS-акаунта.
 Destroy-права стосуються demo; base, включно з IAM-роллю, зносить локальний оператор.

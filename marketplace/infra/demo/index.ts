@@ -25,7 +25,7 @@ const execution = new aws.iam.Role("lambda", { assumeRolePolicy: JSON.stringify(
   Statement: [{ Effect: "Allow", Principal: { Service: "lambda.amazonaws.com" }, Action: "sts:AssumeRole" }] }) }, opts);
 const handler = new aws.lambda.Function("health", { role: execution.arn, runtime: "nodejs22.x",
   handler: "index.handler", code: new pulumi.asset.AssetArchive({ "index.js": new pulumi.asset.StringAsset(
-    'exports.handler = async () => ({statusCode:200,statusDescription:"200 OK",isBase64Encoded:false,headers:{"content-type":"application/json"},body:JSON.stringify({service:"marketplace",status:"ok"})});') }) }, opts);
+    'exports.handler = async () => ({statusCode:200,statusDescription:"200 OK",isBase64Encoded:false,headers:{"content-type":"application/json"},body:JSON.stringify({service:"marketplace",status:"ok"})});') }) }, { ...opts, dependsOn: [db, alb] });
 const permission = new aws.lambda.Permission("alb", { action: "lambda:InvokeFunction",
   function: handler.name, principal: "elasticloadbalancing.amazonaws.com", sourceArn: target.arn }, opts);
 new aws.lb.TargetGroupAttachment("health", { targetGroupArn: target.arn, targetId: handler.arn }, { ...opts, dependsOn: permission });

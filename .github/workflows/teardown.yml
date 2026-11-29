@@ -2,6 +2,9 @@ name: HW31 LocalStack lifecycle and teardown
 on:
   schedule:
     - cron: '0 2 * * *'
+  push:
+    branches: [hw-31]
+    paths-ignore: [README.md, marketplace/README.md]
   workflow_dispatch:
 permissions:
   contents: read
@@ -10,6 +13,9 @@ concurrency:
   cancel-in-progress: false
 jobs:
   localstack:
+    permissions:
+      contents: read
+      id-token: write
     runs-on: ubuntu-latest
     timeout-minutes: 25
     defaults:

@@ -43,7 +43,7 @@ const role = new aws.iam.Role("teardown", {
   assumeRolePolicy: oidc.arn.apply(arn => JSON.stringify({ Version: "2012-10-17", Statement: [{
     Effect: "Allow", Principal: { Federated: arn }, Action: "sts:AssumeRoleWithWebIdentity",
     Condition: { StringEquals: { "token.actions.githubusercontent.com:aud": "sts.amazonaws.com" },
-      StringLike: { "token.actions.githubusercontent.com:sub": "repo:nickzahornyi/node-pro-course:ref:refs/heads/hw-31" } },
+      StringLike: { "token.actions.githubusercontent.com:sub": ["repo:nickzahornyi/node-pro-course:*", "repo:nickzahornyi@*/node-pro-course@*:*"] } },
   }] })),
 }, opts);
 // Reviewable demo teardown policy. Enforcement must be tested on AWS separately.
