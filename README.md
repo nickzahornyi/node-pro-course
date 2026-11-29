@@ -17,4 +17,4 @@ SKIP_VAULT=1 npm run hw31:verify
 SKIP_VAULT=1 npm run hw31:stop
 ```
 
-teardown-run: https://github.com/nickzahornyi/node-pro-course/actions/runs/46258218561
+teardown-run: https://github.com/nickzahornyi/node-pro-course/actions/runs/46258465993

@@ -1944,7 +1944,7 @@ HW-31 виконується виключно локально, без AWS-ак�
 Програми: `marketplace/infra/base/`, `marketplace/infra/demo/`; докази:
 `marketplace/evidence/hw31/`. Регіон: `eu-central-1`.
 
-teardown-run: https://github.com/nickzahornyi/node-pro-course/actions/runs/46258218561
+teardown-run: https://github.com/nickzahornyi/node-pro-course/actions/runs/46258465993
 
 Повторення (Node.js 22+, Docker, Pulumi 3.274.1):
 
