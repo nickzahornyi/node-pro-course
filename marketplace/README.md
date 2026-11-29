@@ -1944,7 +1944,7 @@ HW-31 виконується виключно локально, без AWS-ак�
 Програми: `marketplace/infra/base/`, `marketplace/infra/demo/`; докази:
 `marketplace/evidence/hw31/`. Регіон: `eu-central-1`.
 
-teardown-run: локальний прогін; GitHub Actions ще не запускався.
+teardown-run: https://github.com/nickzahornyi/node-pro-course/actions/runs/46258218561
 
 Повторення (Node.js 22+, Docker, Pulumi 3.274.1):
 
@@ -2067,7 +2067,7 @@ workflow відтворює власний тимчасовий стенд, зн
 backend та перевіреного OIDC, тут workflow навмисно не автентифікується в AWS.
 `schedule` і `workflow_dispatch` присутні. Локальний контракт — виміряне
 `state-resources-left=0` для **обох** стеків; недоступні RDS/ALB API не підміняються
-вигаданими нулями. Посилання на Actions можна додати після публікації й запуску workflow.
+вигаданими нулями. Посилання вище веде на успішний прогін цього workflow в GitHub Actions.
 
 **Вартість.** Фактичні AWS-витрати цього варіанта — $0: ресурси існують лише в
 Docker. Нижче навчальний розрахунок за ставками з умови (знімок 24.08.2026),

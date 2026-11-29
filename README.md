@@ -17,5 +17,4 @@ SKIP_VAULT=1 npm run hw31:verify
 SKIP_VAULT=1 npm run hw31:stop
 ```
 
-teardown-run: локальний; workflow `.github/workflows/teardown.yml` підготовлений,
-але GitHub Actions ще не запускався. Посилання на прогін не вигадане.
+teardown-run: https://github.com/nickzahornyi/node-pro-course/actions/runs/46258218561
